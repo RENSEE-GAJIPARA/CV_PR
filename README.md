@@ -19,15 +19,25 @@
 [![Open notebook](https://img.shields.io/badge/Open-Notebook-F37626?style=flat-square&logo=jupyter&logoColor=white)](notebook/CV_PR.ipynb)
 [![HTML export](https://img.shields.io/badge/View-HTML%20Report-E34F26?style=flat-square&logo=html5&logoColor=white)](CV_PR.html)
 
-**Author: RENSEE GAJIPARA**
-
 </div>
 
 ---
 
 ## Table of Contents
 
-[Overview](#overview) · [Live Demos](#live-demos) · [Key Results](#key-results) · [Task 1: Morphology](#task-1--morphological-operations) · [Task 2: Bitwise and Histograms](#task-2--bitwise-operations-and-histograms) · [Task 3: Face Detection](#task-3--face-detection-with-yunet) · [Task 4: Object Detection](#task-4--object-detection-with-yolov8n) · [Task 5: Integrated Pipeline](#task-5--integrated-pipeline) · [Tech Stack](#tech-stack) · [Project Structure](#project-structure) · [Getting Started](#getting-started) · [Limitations](#limitations-and-next-steps) · [Author](#author)
+- [Overview](#overview) 
+- [Live Demos](#live-demos) 
+- [Key Results](#key-results) 
+- [Task 1: Morphology](#task-1--morphological-operations) 
+- [Task 2: Bitwise and Histograms](#task-2--bitwise-operations-and-histograms) 
+- [Task 3: Face Detection](#task-3--face-detection-with-yunet) 
+- [Task 4: Object Detection](#task-4--object-detection-with-yolov8n) 
+- [Task 5: Integrated Pipeline](#task-5--integrated-pipeline) 
+- [Tech Stack](#tech-stack) 
+- [Project Structure](#project-structure) 
+- [Getting Started](#getting-started) 
+- [Limitations](#limitations-and-next-steps) 
+- [Author](#author)
 
 ---
 
@@ -48,32 +58,6 @@ Practical project (PR) for **Red & White Skill Education, Deep Learning**. Every
 
 ---
 
-## Live Demos
-
-Real webcam recordings from the notebook. Click a preview to open the full video.
-
-<table align="center">
-  <tr>
-    <td align="center" width="50%">
-      <a href="webcam_output/live_integreted_detections.mp4"><img src="assets/demo_integrated.gif" alt="Integrated YuNet + YOLO live demo" width="100%"/></a>
-      <br/><b>Integrated pipeline</b> (YuNet green, YOLO red)
-      <br/><a href="webcam_output/live_integreted_detections.mp4">&#9654; Watch the full video</a>
-    </td>
-    <td align="center" width="50%">
-      <a href="webcam_output/live_yolo_detections.mp4"><img src="assets/demo_yolo.gif" alt="Live YOLO demo" width="100%"/></a>
-      <br/><b>Live YOLOv8n object detection</b>
-      <br/><a href="webcam_output/live_yolo_detections.mp4">&#9654; Watch the full video</a>
-    </td>
-  </tr>
-</table>
-
-<div align="center">
-<img src="plots/live_face_detection.png" alt="Live YuNet face detection with landmarks" width="80%"/>
-<br/><sub>Live YuNet face detection: green box, 5 colour-coded landmarks and a 95.0% confidence score.</sub>
-</div>
-
----
-
 ## Key Results
 
 All numbers come from the runs in [`notebook/CV_PR.ipynb`](notebook/CV_PR.ipynb) (device: CPU).
@@ -89,13 +73,9 @@ All numbers come from the runs in [`notebook/CV_PR.ipynb`](notebook/CV_PR.ipynb)
 
 ---
 
-## Task 1 &#8212; Morphological Operations
+## Task 1 - Morphological Operations
 
 Erosion shrinks white regions, dilation grows them, **opening** (erode then dilate) removes small bright noise, and **closing** (dilate then erode) fills small holes. A synthetic noisy image with a known clean answer was used to score every kernel shape and size.
-
-<div align="center">
-<img src="assets/morphology_sweep.gif" alt="Animated kernel shape and size sweep" width="92%"/>
-</div>
 
 <table>
   <tr>
@@ -112,11 +92,7 @@ Erosion shrinks white regions, dilation grows them, **opening** (erode then dila
 
 ---
 
-## Task 2 &#8212; Bitwise Operations and Histograms
-
-<div align="center">
-<img src="assets/bitwise_demo.gif" alt="Animated bitwise AND, OR, XOR, NOT" width="100%"/>
-</div>
+## Task 2 - Bitwise Operations
 
 <table>
   <tr>
@@ -131,10 +107,6 @@ Erosion shrinks white regions, dilation grows them, **opening** (erode then dila
 
 A histogram is the cheap way to tell whether a frame is under-exposed, over-exposed or washed out. Brightness and contrast follow `new_pixel = alpha × pixel + beta`, and the animation below sweeps both while the histogram updates live.
 
-<div align="center">
-<img src="assets/brightness_sweep.gif" alt="Animated brightness and contrast sweep with live histogram" width="92%"/>
-</div>
-
 <table>
   <tr>
     <td width="50%"><img src="plots/histogram_gray_color.png" alt="Grayscale and per-channel histograms"/></td>
@@ -148,7 +120,7 @@ A histogram is the cheap way to tell whether a frame is under-exposed, over-expo
 
 ---
 
-## Task 3 &#8212; Face Detection with YuNet
+## Task 3 - Face Detection with YuNet
 
 [YuNet](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet) is a compact CNN face detector (the ONNX file is about 0.2 MB) that ships with OpenCV through `cv2.FaceDetectorYN`. Each detection is one row of 15 numbers: the box `(x, y, w, h)`, **5 landmarks** (both eyes, nose, both mouth corners) and a **confidence score**.
 
@@ -167,7 +139,7 @@ def detect_faces(img, det=detector):
 
 ---
 
-## Task 4 &#8212; Object Detection with YOLOv8n
+## Task 4 - Object Detection with YOLOv8n
 
 A pretrained **YOLOv8-Nano** (3.2 M parameters, 80 COCO classes) is run on static images and on the live webcam stream with `conf = 0.25` and `iou = 0.7`.
 
@@ -201,7 +173,7 @@ A pretrained **YOLOv8-Nano** (3.2 M parameters, 80 COCO classes) is run on stati
 
 ---
 
-## Task 5 &#8212; Integrated Pipeline
+## Task 5 - Integrated Pipeline
 
 Both detectors run on **the same raw frame**. YOLO boxes are drawn in red, YuNet faces and landmarks in green, and a running FPS counter is overlaid. Press **`Esc`** to stop.
 
